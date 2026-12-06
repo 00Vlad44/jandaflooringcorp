@@ -160,7 +160,8 @@ GitHub Pages cannot send emails on its own, so the quote form uses [FormSubmit](
 
 - The address is set in the form's `action` in `contact.html`: `https://formsubmit.co/jmihu03@gmail.com`
 - The first time the form is used, FormSubmit emails an **Activate Form** link to that inbox. Click it once; after that every quote is delivered.
-- Required fields: name, phone, email, service and project details. `assets/js/main.js` checks them and shows a message under each missing field before anything is sent.
+- Sending is plain HTML: the form's `action` and hidden fields (`_subject`, `_template`, `_captcha`, `_next`, `_honey`) configure FormSubmit. After sending, visitors land on `thank-you.html`.
+- Required fields: name, phone, email, service and project details, set with `required` in the HTML. `assets/js/main.js` adds a clear message under each missing or invalid field and stops the form from sending until they are fixed.
 - To change the inbox, replace the email in the `action`, then activate again with a test quote.
 - Optional: after activating, FormSubmit offers a random alias string. Using it in place of the email in `action` hides the address from spam bots.
 

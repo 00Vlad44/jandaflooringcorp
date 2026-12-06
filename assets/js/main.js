@@ -111,57 +111,30 @@
     input.addEventListener('blur', update);
   });
 
-  function showError(text) {
-    button.disabled = false;
-    button.textContent = 'Get My Free Quote';
-    status.className = 'form-status error';
-    status.textContent = text;
-  }
-
-  // ---------- Send through FormSubmit, then show the thank you page ----------
+  // ---------- Submit ----------
+  // Sending is plain HTML: the form posts to FormSubmit (see the form's action
+  // and hidden fields in contact.html), which emails the quote and then sends
+  // the visitor to thank-you.html. This script only stops the post when a
+  // required field is missing or invalid.
   form.addEventListener('submit', function (e) {
-    e.preventDefault();
     triedSubmit = true;
     status.className = 'form-status';
     status.textContent = '';
 
     if (!checkAll()) {
+      e.preventDefault();
       status.className = 'form-status error';
       status.textContent = 'Please fill in the required fields above.';
       return;
     }
 
-    var redirect = form.getAttribute('data-redirect') || 'thank-you.html';
-
-    // Spam bots fill the hidden field; pretend it worked and send nothing
-    if (form.elements._honey && form.elements._honey.value) {
-      window.location.href = redirect;
-      return;
-    }
-
     button.disabled = true;
     button.textContent = 'Sending...';
+  });
 
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (res.ok && String(data.success) === 'true') {
-            window.location.href = redirect;
-            return;
-          }
-          if (data.message && /activat/i.test(data.message)) {
-            showError('Our quote form is still being set up. Please call (773) 491-9649 or email jmihu03@gmail.com.');
-            return;
-          }
-          throw new Error(data.message || 'Request failed');
-        });
-      })
-      .catch(function () {
-        showError('Something went wrong sending your request. Please try again, call (773) 491-9649, or email jmihu03@gmail.com.');
-      });
+  // If the visitor comes back with the browser's Back button, re-enable the button
+  window.addEventListener('pageshow', function () {
+    button.disabled = false;
+    button.textContent = 'Get My Free Quote';
   });
 })();
