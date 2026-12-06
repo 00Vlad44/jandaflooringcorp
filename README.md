@@ -156,35 +156,13 @@ Always write a real description in `alt`. It helps visually impaired visitors an
 
 ## Quote Form Setup
 
-GitHub Pages cannot send emails on its own, so the quote form uses Formspree.
+GitHub Pages cannot send emails on its own, so the quote form uses [FormSubmit](https://formsubmit.co) (free, no account needed). Quote requests are emailed to **jmihu03@gmail.com**.
 
-1. Create a free account at [formspree.io](https://formspree.io)
-2. Create a new form and set the notification email to jmihu03@gmail.com
-3. Copy the form endpoint (it looks like `https://formspree.io/f/abcd1234`)
-4. Paste it into the form in `contact.html`:
-
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-  <input type="text" name="name" placeholder="Full name" required>
-  <input type="email" name="email" placeholder="Email" required>
-  <input type="tel" name="phone" placeholder="Phone number">
-  <select name="service" required>
-    <option value="">What do you need?</option>
-    <option>Flooring</option>
-    <option>Kitchen</option>
-    <option>Bathroom</option>
-    <option>Addition</option>
-    <option>Carpentry</option>
-    <option>Other</option>
-  </select>
-  <textarea name="message" placeholder="Tell us about your project"></textarea>
-  <button type="submit">Get My Free Quote</button>
-</form>
-```
-
-5. Submit a test quote and confirm the email arrives
-
-Web3Forms works the same way if Formspree's free limit becomes a problem.
+- The address is set in the form's `action` in `contact.html`: `https://formsubmit.co/jmihu03@gmail.com`
+- The first time the form is used, FormSubmit emails an **Activate Form** link to that inbox. Click it once; after that every quote is delivered.
+- Required fields: name, phone, email, service and project details. `assets/js/main.js` checks them and shows a message under each missing field before anything is sent.
+- To change the inbox, replace the email in the `action`, then activate again with a test quote.
+- Optional: after activating, FormSubmit offers a random alias string. Using it in place of the email in `action` hides the address from spam bots.
 
 ---
 
