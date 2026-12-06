@@ -83,7 +83,7 @@
         button.disabled = false;
         button.textContent = 'Get My Free Quote';
         status.className = 'form-status error';
-        status.textContent = 'Something went wrong sending your request. Please try again, or email info@jandaflooringcorp.com.';
+        status.textContent = 'Something went wrong sending your request. Please try again, or email jmihu03@gmail.com.';
       });
   });
 })();

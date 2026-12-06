@@ -159,7 +159,7 @@ Always write a real description in `alt`. It helps visually impaired visitors an
 GitHub Pages cannot send emails on its own, so the quote form uses Formspree.
 
 1. Create a free account at [formspree.io](https://formspree.io)
-2. Create a new form and set the notification email to info@jandaflooringcorp.com
+2. Create a new form and set the notification email to jmihu03@gmail.com
 3. Copy the form endpoint (it looks like `https://formspree.io/f/abcd1234`)
 4. Paste it into the form in `contact.html`:
 
@@ -334,8 +334,8 @@ Show customer reviews from our Google Business Profile on the homepage and next 
 Flooring · Kitchens · Bathrooms · Additions · Carpentry
 
 - Website: [jandaflooringcorp.com](https://jandaflooringcorp.com)
-- Email: info@jandaflooringcorp.com
+- Email: jmihu03@gmail.com
 - Phone: (773) 491-9649
-- Service area: Naperville, Illinois
+- Service area: Chicago Suburbs
 
 © J & A Corporation. All rights reserved.
